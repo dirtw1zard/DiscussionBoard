@@ -15,21 +15,21 @@ namespace DiscussionBoard.Data
             base.OnModelCreating(builder);
 
             builder.Entity<DiscussionThread>()
-                .HasOne(t => t.Forum)
+                .HasOne(d => d.Forum)
                 .WithMany(f => f.Threads)
-                .HasForeignKey(t => t.ForumId)
+                .HasForeignKey(d => d.ForumId)
                 .OnDelete(DeleteBehavior.Cascade);
 
             builder.Entity<Post>()
                 .HasOne(p => p.DiscussionThread)
-                .WithMany(t => t.Posts)
-                .HasForeignKey(t => t.DiscussionThreadId)
+                .WithMany(d => d.Posts)
+                .HasForeignKey(p => p.DiscussionThreadId)
                 .OnDelete(DeleteBehavior.Cascade);
 
             builder.Entity<DiscussionThread>()
-                .HasOne(t => t.ApplicationUser)
-                .WithMany(u => u.UserThreads)
-                .HasForeignKey(t => t.ApplicationUserId)
+                .HasOne(d => d.ApplicationUser)
+                .WithMany(a => a.UserThreads)
+                .HasForeignKey(d => d.ApplicationUserId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             // builder.Entity<Forum>();
@@ -37,13 +37,13 @@ namespace DiscussionBoard.Data
             builder.Entity<Post>()
                 .HasOne(p => p.ParentPost)
                 .WithMany(p => p.Replies)
-                .HasForeignKey(t => t.ParentPostId)
+                .HasForeignKey(p => p.ParentPostId)
                 .OnDelete(DeleteBehavior.Restrict);
 
             builder.Entity<Post>()
                 .HasOne(p => p.ApplicationUser)
-                .WithMany(u => u.UserPosts)
-                .HasForeignKey(t => t.ApplicationUserId)
+                .WithMany(a => a.UserPosts)
+                .HasForeignKey(p => p.ApplicationUserId)
                 .OnDelete(DeleteBehavior.Restrict);
         }
     }
