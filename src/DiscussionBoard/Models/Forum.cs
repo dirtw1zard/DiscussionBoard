@@ -1,9 +1,12 @@
-﻿namespace DiscussionBoard.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace DiscussionBoard.Models
 {
     public class Forum : EntityBase
     {
-        public string Name { get; set; }
-        public string Description { get; set; }
+        [Required, MaxLength(50)] public string Name { get; set; } = string.Empty;
+        [Required, MaxLength(250)] public string Description { get; set; } = string.Empty;
+
         public List<DiscussionThread> Threads { get; set; } = new List<DiscussionThread>();
 
     }
